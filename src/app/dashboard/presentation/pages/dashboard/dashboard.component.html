@@ -1,0 +1,19 @@
+<main class="dashboard-page">
+    <section class="dashboard-card" aria-labelledby="dashboard-title">
+        <h1 id="dashboard-title">Dashboard</h1>
+
+        <p>Bienvenido: <strong>{{ email }}</strong></p>
+        <p>Roles: <strong>{{ roles.join(', ') }}</strong></p>
+
+        <button
+                type="button"
+                routerLink="/students"
+                aria-label="Ir al CRUD de estudiantes">
+            Gestionar estudiantes
+        </button>
+
+        <button type="button" (click)="logout()" aria-label="Cerrar sesión">
+            Cerrar sesión
+        </button>
+    </section>
+</main>

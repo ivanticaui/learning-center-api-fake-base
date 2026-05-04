@@ -1,0 +1,55 @@
+<section class="student-page">
+    <h2>Students</h2>
+
+    <div class="student-form">
+        <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input
+                    matInput
+                    [ngModel]="name()"
+                    (ngModelChange)="name.set($event)"
+            />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input
+                    matInput
+                    [ngModel]="email()"
+                    (ngModelChange)="email.set($event)"
+            />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="save()">
+            {{ editing ? 'Update' : 'Add' }}
+        </button>
+    </div>
+
+    <table class="student-table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+            @for (student of students(); track student.id) {
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>
+                        <button mat-button color="primary" (click)="edit(student)">
+                            Edit
+                        </button>
+
+                        <button mat-button color="warn" (click)="delete(student.id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

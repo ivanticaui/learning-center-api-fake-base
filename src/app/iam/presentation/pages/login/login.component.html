@@ -1,0 +1,46 @@
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <h1 id="login-title">Login</h1>
+    <p class="subtitle">Fake API con JSON local y enfoque DDD.</p>
+
+    <form (ngSubmit)="login()" aria-label="Login form">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        required
+        aria-required="true"
+      />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        required
+        aria-required="true"
+      />
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()" aria-label="Iniciar sesión">
+        @if (loading()) {
+          Iniciando sesión...
+        } @else {
+          Iniciar sesión
+        }
+      </button>
+    </form>
+
+    <div class="credentials">
+      <p><strong>Usuarios de prueba:</strong></p>
+      <p>admin@test.com / 123456</p>
+      <p>user@test.com / 123456</p>
+    </div>
+  </section>
+</main>
