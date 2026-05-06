@@ -5,3 +5,4 @@ export class StudentAssembler {
         return new Student(data.id, data.name, data.email);
     }
 }
+``

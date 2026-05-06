@@ -27,7 +27,6 @@
       @if (error()) {
         <p class="error" role="alert">{{ error() }}</p>
       }
-
       <button type="submit" [disabled]="loading()" aria-label="Iniciar sesión">
         @if (loading()) {
           Iniciando sesión...
@@ -36,7 +35,6 @@
         }
       </button>
     </form>
-
     <div class="credentials">
       <p><strong>Usuarios de prueba:</strong></p>
       <p>admin@test.com / 123456</p>

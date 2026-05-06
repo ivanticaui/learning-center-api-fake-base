@@ -6,13 +6,15 @@ import { AuthenticationRepository } from '../../domain/ports/authentication.repo
 import { User } from '../../domain/model/user.entity';
 import { UserFakeResponseDto } from './user-fake-response.dto';
 import { UserAssembler } from '../mappers/user.assembler';
+import {environment} from "../../../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthenticationFakeApiService extends AuthenticationRepository {
-  private readonly usersUrl = 'assets/data/users.json';
-
+    private readonly studentsUrl = environment.apiBasePath;
+  //private readonly usersUrl = 'assets/data/users.json';
+   private usersUrl = `${this.studentsUrl}/users.json`;
   constructor(private http: HttpClient) {
     super();
   }

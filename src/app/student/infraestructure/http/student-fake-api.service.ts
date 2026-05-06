@@ -4,13 +4,16 @@ import {Student} from "../../domain/model/student.entity";
 import {HttpClient} from "@angular/common/http";
 import {map, Observable, of} from "rxjs";
 import {StudentAssembler} from "../mappers/student.assembler";
+import {environment} from "../../../../environments/environment";
 
 @Injectable({
   providedIn: 'root',
 })
 export class StudentFakeApiService extends  StudentRepository{
 
-  private url = 'assets/data/students.json';
+  private readonly studentsUrl = environment.apiBasePath;
+  private url = `${this.studentsUrl}/students.json`;
+  //private url = `assets/data/students.json`;
 
   private students: Student[] = [];
 
